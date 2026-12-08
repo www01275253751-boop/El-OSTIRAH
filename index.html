@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسطورة - العلوم المتكاملة</title>
+<style>
+:root{--bg:#050a1a;--header:#08101f;--card:#0d1424;--border:#1d2740;--input:#070d1d;--inputBorder:#243152;--text:#f1f5f9;--muted:#8a96ad;--gold:#f5a10b;--goldSoft:#fbbf24;--teal:#38bdf8;--purple:#a78bfa;--green:#34d399;--red:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,sans-serif;direction:rtl;min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+.hdr{background:var(--header);border-bottom:1px solid var(--border);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#22d3ee,#f5a10b);display:flex;align-items:center;justify-content:center;font-size:20px}
+.brand b{font-size:18px;color:#fff;display:block}
+.brand small{color:var(--goldSoft);font-size:12px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nb{background:transparent;color:#cbd5e1;border:1px solid var(--border);padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600}
+.nb.on{background:var(--gold);color:#1a1204;border-color:var(--gold)}
+.ubox{font-size:13px;text-align:left;margin-right:6px}
+.ubox div{color:var(--goldSoft);font-size:12px}
+.logout{background:transparent;color:var(--teal);border:1px solid rgba(56,189,248,.35);padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600}
+.morningbar{background:linear-gradient(90deg,#111a2e,#0b1322);border-bottom:1px solid var(--border);padding:12px 20px;font-size:14px}
+.morningbar b{color:var(--gold)}
+.wrap{max-width:1150px;margin:0 auto;padding:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:18px}
+.card h3{margin:0 0 12px;color:var(--goldSoft)}
+.muted{color:var(--muted);font-size:13px}
+label{display:block;font-size:13px;color:#cbd5e1;margin:12px 0 6px;font-weight:600}
+input,select,textarea{width:100%;background:var(--input);border:1px solid var(--inputBorder);border-radius:12px;padding:11px 14px;color:var(--text);font-size:15px;font-family:inherit;outline:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.gold{background:var(--gold);color:#1a1204;border:none;padding:10px 18px;border-radius:10px;font-weight:700;font-size:14px}
+.teal{background:rgba(56,189,248,.08);color:var(--teal);border:1px solid rgba(56,189,248,.35);padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px}
+.danger{background:transparent;color:var(--red);border:1px solid var(--red);padding:7px 12px;border-radius:10px;font-size:13px}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;background:rgba(245,161,11,.15);color:var(--goldSoft);font-size:12px;margin:2px}
+.item{border-bottom:1px solid var(--border);padding:12px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.item:last-child{border-bottom:none}
+.stat{display:flex;justify-content:space-between}
+.stat span:last-child{font-size:30px;font-weight:800;margin-top:10px}
+.bar{height:10px;background:#1a2339;border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.q{background:var(--input);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
+.q label.opt{font-weight:400;display:block;margin:8px 0;cursor:pointer}
+.msg{padding:12px;border-radius:10px;margin-top:12px;font-size:14px}
+.ok{background:rgba(52,211,153,.12);color:var(--green)}
+.err{background:rgba(248,113,113,.12);color:var(--red)}
+.hero{padding:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.gradbox{background:linear-gradient(135deg,rgba(245,161,11,.12),rgba(245,161,11,.04));border-color:rgba(245,161,11,.35)}
+.entry{max-width:520px;margin:20px auto;padding:16px}
+.entry .card{padding:28px;text-align:center}
+.seg{display:flex;gap:6px;margin-top:20px;background:var(--input);border-radius:14px;padding:5px;border:1px solid var(--inputBorder)}
+.seg button{flex:1;padding:10px;border-radius:10px;border:none;font-weight:700;background:transparent;color:var(--muted);font-family:inherit}
+.seg button.on{background:var(--gold);color:#1a1204}
+.right{text-align:right}
+.clsCard{cursor:pointer;background:var(--input);border:1px solid var(--inputBorder);border-radius:14px;padding:14px}
+.clsCard.sel{border-color:var(--gold)}
+.grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.footer{text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--border);padding-top:16px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ===================== البيانات ===================== */
+const GRADES=[
+  {label:"الأول الإعدادي",code:"OST-PREP1"},
+  {label:"الثاني الإعدادي",code:"OST-PREP2"},
+  {label:"الثالث الإعدادي",code:"OST-PREP3"},
+  {label:"الأول الثانوي",code:"OST-SEC1"},
+  {label:"الثاني الثانوي",code:"OST-SEC2"},
+  {label:"الثالث الثانوي",code:"OST-SEC3"}
+];
+const TYPE_LABEL={book:"كتاب",exercise:"تدريب",exam:"امتحان",assessment:"تقييم"};
+const TEACHER_TITLE="م. / أستاذ كيميائي محمود فكري";
+const DEFAULT_MORNING="كل تجربة تبدأ بسؤال، وكل سؤال يفتح باباً لفهم الكون والأرض.";
+
+const SAVED=JSON.parse(localStorage.getItem("ostorah_v1")||"null");
+const S=Object.assign({
+  users:[], classes:[], contents:[], attempts:[],
+  morning:DEFAULT_MORNING, sessionId:null,
+  entryRole:"teacher", entryMsg:null,
+  tPage:"home", selClass:null,
+  upType:"book", upQuestions:[], upMsg:null,
+  sPage:"home", solving:null, answers:{}, solveResult:null,
+  aiAnswer:"الرد سيظهر هنا...", aiKey:""
+},SAVED?{users:SAVED.users,classes:SAVED.classes,contents:SAVED.contents,attempts:SAVED.attempts,morning:SAVED.morning,sessionId:SAVED.sessionId}:{});
+S.aiKey=localStorage.getItem("ostorah_key")||"";
+
+let uidc=0;
+const uid=()=>"id"+(++uidc)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const curUser=()=>S.users.find(u=>u.id===S.sessionId)||null;
+const myClasses=()=>{const u=curUser();return u?S.classes.filter(c=>c.teacherId===u.id):[]};
+const myStudents=()=>{const cls=myClasses();return S.users.filter(u=>u.role==="student"&&cls.some(c=>c.id===u.classId))};
+const levelOf=id=>{
+  const m=S.attempts.filter(a=>a.studentId===id);
+  if(!m.length) return {pct:0,label:"لم يُحسب بعد"};
+  const pct=Math.round(m.reduce((s,a)=>s+a.score,0)/m.length);
+  const label=pct>=85?"متميز":pct>=70?"جيد جداً":pct>=50?"جيد":"يحتاج دعم";
+  return {pct,label};
+};
+
+/* ===================== الدخول ===================== */
+function setRole(r){S.entryRole=r;S.entryMsg=null;render()}
+function enter(){
+  const name=(document.getElementById("fName").value||"").trim();
+  if(!name) return setEntry(false,"اكتب اسمك الكامل");
+  if(S.entryRole==="teacher"){
+    const email=(document.getElementById("fEmail").value||"").trim().toLowerCase();
+    let t=S.users.find(u=>u.role==="teacher"&&(email?u.email===email:u.name===name));
+    if(!t){
+      t={id:uid(),name,email,role:"teacher"};
+      S.users.push(t);
+      GRADES.forEach(g=>S.classes.push({id:uid(),grade:g.label,code:g.code,open:false,teacherId:t.id}));
+    }
+    S.sessionId=t.id; S.tPage="home"; S.entryMsg=null; render(); return;
+  }
+  const age=document.getElementById("fAge").value;
+  const grade=document.getElementById("fGrade").value;
+  const code=(document.getElementById("fCode").value||"").trim().toUpperCase();
+  if(!age) return setEntry(false,"أدخل السن");
+  const cls=S.classes.find(c=>c.code===code);
+  if(!cls||cls.grade!==grade) return setEntry(false,"رمز الصف لا يطابق الصف المختار، تأكد منه مع معلمك");
+  if(!cls.open) return setEntry(false,"هذا الصف مغلق حالياً، يفتحه المعلم عند الحاجة");
+  let st=S.users.find(u=>u.role==="student"&&u.name===name&&u.classId===cls.id);
+  if(!st){
+    st={id:uid(),name,email:(document.getElementById("fEmail").value||"").trim().toLowerCase(),role:"student",age:Number(age),grade:cls.grade,classId:cls.id};
+    S.users.push(st);
+  }
+  S.sessionId=st.id; S.sPage="home"; S.entryMsg=null; render();
+}
+function setEntry(ok,text){S.entryMsg={ok,text};render()}
+function logout(){S.sessionId=null;S.solving=null;S.entryMsg=null;render()}
+
+/* ===================== المعلم ===================== */
+function tNav(p){S.tPage=p;render()}
+function toggleClass(id){const c=S.classes.find(x=>x.id===id);if(c){c.open=!c.open}render()}
+function selectClass(id){S.selClass=id;render()}
+function saveMorning(){
+  const v=(document.getElementById("mInput").value||"").trim();
+  if(!v) return; S.morning=v; render();
+}
+function toggleUpType(){S.upType=document.getElementById("upType").value;render()}
+function addQ(){S.upQuestions.push({text:"",opts:"",ans:"1"});render()}
+function updQ(i,k,v){S.upQuestions[i][k]=v}
+function delQ(i){S.upQuestions.splice(i,1);render()}
+function uploadContent(){
+  const u=curUser(); const cls=myClasses();
+  const classId=document.getElementById("upClass").value||(cls[0]&&cls[0].id);
+  const title=(document.getElementById("upTitle").value||"").trim();
+  if(!classId) return setUpMsg(false,"لا توجد صفوف");
+  if(!title) return setUpMsg(false,"أدخل العنوان");
+  const qs=S.upType==="book"?[]:S.upQuestions.map(q=>({text:q.text.trim(),opts:q.opts.split("،").map(o=>o.trim()).filter(Boolean),ans:Number(q.ans)})).filter(q=>q.text&&q.opts.length>=2);
+  S.contents.push({id:uid(),teacherId:u.id,classId,type:S.upType,title,link:(document.getElementById("upLink").value||"").trim()||"",fileName:document.getElementById("upFile").value||"",questions:qs});
+  S.upQuestions=[];
+  S.upMsg={ok:true,text:"تم الرفع بنجاح"};
+  render();
+}
+function setUpMsg(ok,text){S.upMsg={ok,text};render()}
+function delContent(id){S.contents=S.contents.filter(c=>c.id!==id);render()}
+
+/* ===================== الطالب ===================== */
+function sNav(p){S.sPage=p;render()}
+function openSolve(id){S.solving=S.contents.find(c=>c.id===id);S.answers={};S.solveResult=null;render()}
+function pick(i,j){S.answers[i]=j;}
+function submitSolve(){
+  const u=curUser(); const c=S.solving; if(!c) return;
+  let correct=0; c.questions.forEach((q,i)=>{if(S.answers[i]===q.ans) correct++});
+  const score=Math.round(correct/c.questions.length*100);
+  S.attempts.push({id:uid(),studentId:u.id,title:c.title,score});
+  S.solveResult=`نتيجتك: ${correct} من ${c.questions.length} (${score}%)`;
+  render();
+}
+
+/* ===================== الذكاء الاصطناعي ===================== */
+function saveKey(){S.aiKey=(document.getElementById("aiKey").value||"").trim();localStorage.setItem("ostorah_key",S.aiKey);S.aiAnswer=S.aiKey?"تم حفظ المفتاح في هذا المتصفح، يمكنك الآن استخدام المساعد.":"أدخل المفتاح أولاً.";render()}
+async function askAI(){
+  const p=(document.getElementById("aiPrompt").value||"").trim();
+  if(!p) return;
+  if(!S.aiKey && !AI_PROXY){S.aiAnswer="المساعد يحتاج مفتاح API. أدخله في قسم «مفتاح API» أسفل المساعد ثم اضغط حفظ المفتاح.";render();return}
+  S.aiAnswer="جارٍ التفكير...";render();
+  const headers={"Content-Type":"application/json"};
+  if(S.aiKey){headers["x-api-key"]=S.aiKey;headers["anthropic-version"]="2023-06-01";headers["anthropic-dangerous-direct-browser-access"]="true"}
+  try{
+    const r=await fetch(AI_PROXY||"https://api.anthropic.com/v1/messages",{method:"POST",headers,body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,system:"أنت مساعد تعليمي لمنصة الأسطورة في مادة العلوم المتكاملة، تجيب بالعربية بوضوح وبأسلوب مبسط.",messages:[{role:"user",content:p}]})});
+    const d=await r.json();
+    if(d.error){S.aiAnswer="خطأ من الخدمة: "+(d.error.message||"غير معروف")+" — تأكد من صحة المفتاح ورصيد حسابك في Anthropic."}
+    else S.aiAnswer=(d.content||[]).map(i=>i.text||"").join("")||"لم يصل رد.";
+  }catch(e){S.aiAnswer="تعذر الاتصال بالمساعد الذكي. أضف مفتاح API أو تأكد من الاتصال."}
+  render();
+}
+function aiBox(){
+  return `<div class="card"><h3>المساعد الذكي</h3>
+    <textarea id="aiPrompt" rows="3" placeholder="اطلب إنشاء تدريب أو أسئلة أو شرح في العلوم المتكاملة..."></textarea>
+    <div style="margin-top:10px"><button class="gold" onclick="askAI()">إرسال</button></div>
+    <div style="margin-top:12px;background:var(--input);border:1px solid var(--inputBorder);border-radius:12px;padding:12px;min-height:60px;white-space:pre-wrap">${esc(S.aiAnswer)}</div>
+    <details style="margin-top:12px"><summary class="muted" style="cursor:pointer">مفتاح API (اختياري، للتشغيل خارج Claude)</summary>
+      <input id="aiKey" type="password" placeholder="sk-ant-..." value="${esc(S.aiKey)}" style="margin-top:8px">
+      <div style="margin-top:8px"><button class="teal" onclick="saveKey()">حفظ المفتاح</button></div>
+    </details></div>`;
+}
+
+/* ===================== الشاشات ===================== */
+function entryScreen(){
+  const isT=S.entryRole==="teacher";
+  return `<div class="entry"><div class="card">
+    <div style="width:64px;height:64px;margin:0 auto;border-radius:18px;background:linear-gradient(135deg,#22d3ee,#f5a10b);display:flex;align-items:center;justify-content:center;font-size:30px">⚛</div>
+    <h1 style="margin:16px 0 6px;font-size:28px;color:#fff">منصة الأسطورة</h1>
+    <p style="margin:0;color:var(--goldSoft);font-size:14px;font-weight:600">العلوم المتكاملة — تقديم وإشراف: ${TEACHER_TITLE}</p>
+    <div style="margin-top:18px;background:var(--input);border:1px solid var(--inputBorder);border-radius:14px;padding:14px;color:#93c5fd;font-size:14px">${esc(S.morning)}</div>
+    <div class="seg">
+      <button class="${isT?"on":""}" onclick="setRole('teacher')">📖 حساب مدرس</button>
+      <button class="${!isT?"on":""}" onclick="setRole('student')">🎓 حساب تلميذ</button>
+    </div>
+    <div class="right">
+      <div class="grid2">
+        <div><label>الاسم الكامل</label><input id="fName" placeholder="اكتب اسمك الثلاثي..."></div>
+        <div><label>بريد حساب جوجل (اختياري)</label><input id="fEmail" placeholder="name@gmail.com"></div>
+      </div>
+      ${!isT?`<div class="grid2">
+        <div><label>الصف الدراسي</label><select id="fGrade">${GRADES.map(g=>`<option>${g.label}</option>`).join("")}</select></div>
+        <div><label>السن</label><input id="fAge" type="number" min="5" max="60" placeholder="مثال: 12"></div>
+      </div>
+      <label>رمز الصف (أرسله لك المعلم)</label><input id="fCode" placeholder="مثال: OST-PREP3">`:""}
+    </div>
+    <button class="gold" style="width:100%;padding:13px;font-size:16px;margin-top:16px" onclick="enter()">${isT?"دخول كمدرس":"دخول كتلميذ"}</button>
+    ${S.entryMsg?`<div class="msg ${S.entryMsg.ok?"ok":"err"}">${esc(S.entryMsg.text)}</div>`:""}
+    <p class="muted" style="font-size:12px;margin-top:14px">المعلم يدخل بالاسم، والتلميذ يحتاج رمز صفه من المعلم. الدخول بجوجل تجريبي.</p>
+  </div></div>`;
+}
+
+function header(navHtml,roleLabel,name,sub){
+  return `<div class="hdr">
+    <div class="brand"><div class="logo">⚛</div><div><b>الأسطورة</b><small>العلوم المتكاملة • ${TEACHER_TITLE}</small></div></div>
+    <div class="nav">${navHtml}
+      <div class="ubox"><b>${esc(name)}</b><div>${roleLabel}${sub?" • "+esc(sub):""}</div></div>
+      <button class="logout" onclick="logout()" title="تسجيل الخروج">⎋ تسجيل الخروج</button>
+    </div></div>
+    <div class="morningbar"><b>الجملة الصباحية: </b><span>"${esc(S.morning)}"</span></div>`;
+}
+
+function teacherScreen(u){
+  const tabs=[["home","⊞ الرئيسية"],["library","📖 الكتب والتدريبات والامتحانات والتقييمات"],["ai","✦ تقييم المستوى والذكاء الاصطناعي"],["manage","🔧 إدارة الصفوف والرفع"]];
+  const nav=tabs.map(([id,l])=>`<button class="nb ${S.tPage===id?"on":""}" onclick="tNav('${id}')">${l}</button>`).join("");
+  const cls=myClasses(); const sel=cls.find(c=>c.id===S.selClass)||cls[0];
+  const my=S.contents.filter(c=>c.teacherId===u.id);
+  const students=myStudents();
+  let body="";
+
+  if(S.tPage==="home"){
+    const stats=[["الكتب",my.filter(c=>c.type==="book").length,"var(--gold)","📚"],["التدريبات",my.filter(c=>c.type==="exercise").length,"var(--teal)","📝"],["الامتحانات",my.filter(c=>c.type==="exam").length,"var(--green)","📋"],["التقييمات",my.filter(c=>c.type==="assessment").length,"var(--purple)","🏅"],["إجمالي الحلول",S.attempts.filter(a=>students.some(s=>s.id===a.studentId)).length,"var(--goldSoft)","🎯"]];
+    body=`<div class="card hero">
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="gold" onclick="tNav('library')">عرض المحتوى المرفوع</button><button class="teal" onclick="tNav('manage')">إدارة الصفوف والرفع</button></div>
+      <div class="right"><span class="badge">⚗ العلوم المتكاملة • ${TEACHER_TITLE}</span>
+        <h2 style="margin:10px 0 6px;font-size:26px;color:#fff">مرحباً بك يا ${TEACHER_TITLE}</h2>
+        <div class="muted">${sel?`الصف النشط في لوحة تحكمك: ${sel.grade} (رمز الصف: ${sel.code})`:"لا توجد صفوف"}</div></div></div>
+      <div class="card"><div class="stat" style="margin-bottom:12px"><strong>التحكم السريع بالصفوف الستة</strong><span class="muted">اختر الصف لمتابعة محتواه أو إدارته</span></div>
+        <div class="grid6">${cls.map(c=>`<div class="clsCard ${sel&&sel.id===c.id?"sel":""}" onclick="selectClass('${c.id}')"><b>${c.grade}</b><div class="muted" style="letter-spacing:1px">${c.code}</div><div style="margin-top:8px;font-size:12px;color:${c.open?"var(--green)":"var(--red)"}">${c.open?"مفتوح":"مغلق"}</div></div>`).join("")}</div></div>
+      <div class="grid3">${stats.map(s=>`<div class="card" style="margin-bottom:0"><div class="stat"><span class="muted">${s[0]}</span><span>${s[3]}</span></div><span style="display:block;font-size:30px;font-weight:800;color:${s[2]};margin-top:10px">${s[1]}</span></div>`).join("")}</div>`;
+  }
+
+  if(S.tPage==="library"){
+    const isBook=S.upType==="book";
+    body=`<div class="card"><h3>رفع محتوى جديد</h3>
+      <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+        <div><label>الصف</label><select id="upClass">${cls.map(c=>`<option value="${c.id}">${c.grade}</option>`).join("")}</select></div>
+        <div><label>النوع</label><select id="upType" onchange="toggleUpType()">${Object.keys(TYPE_LABEL).map(t=>`<option value="${t}" ${S.upType===t?"selected":""}>${TYPE_LABEL[t]}</option>`).join("")}</select></div>
+        <div><label>العنوان</label><input id="upTitle"></div>
+        <div><label>اسم الملف (اختياري)</label><input id="upFile" placeholder="مثال: الفصل الأول.pdf"></div>
+        <div><label>رابط (اختياري)</label><input id="upLink" placeholder="https://..."></div>
+      </div>
+      ${!isBook?`<div style="margin-top:16px"><h4 style="color:var(--goldSoft)">أسئلة اختيار من متعدد (للتصحيح التلقائي)</h4>
+        ${S.upQuestions.map((q,i)=>`<div class="q"><label>السؤال ${i+1}</label><input value="${esc(q.text)}" oninput="updQ(${i},'text',this.value)">
+          <label>الخيارات (افصل بينها بفاصلة عربية ،)</label><input value="${esc(q.opts)}" oninput="updQ(${i},'opts',this.value)">
+          <label>رقم الإجابة الصحيحة (1-4)</label><input type="number" min="1" max="4" value="${esc(q.ans)}" oninput="updQ(${i},'ans',this.value)">
+          <div style="margin-top:10px"><button class="danger" onclick="delQ(${i})">حذف السؤال</button></div></div>`).join("")}
+        <button class="teal" onclick="addQ()">+ إضافة سؤال</button></div>`:""}
+      <div style="margin-top:14px"><button class="gold" onclick="uploadContent()">رفع</button></div>
+      ${S.upMsg?`<div class="msg ${S.upMsg.ok?"ok":"err"}">${esc(S.upMsg.text)}</div>`:""}</div>
+      <div class="card"><h3>المحتوى المرفوع</h3>
+        ${my.length?"":'<p class="muted">لا يوجد محتوى بعد.</p>'}
+        ${my.map(c=>`<div class="item"><div><strong>${esc(c.title)}</strong> <span class="badge">${TYPE_LABEL[c.type]}</span>
+          <div class="muted">${esc((cls.find(x=>x.id===c.classId)||{}).grade||"")}${c.fileName?" • "+esc(c.fileName):""}${c.link?" • "+esc(c.link):""}</div></div>
+          <button class="danger" onclick="delContent('${c.id}')">حذف</button></div>`).join("")}</div>`;
+  }
+
+  if(S.tPage==="manage"){
+    body=`<div class="card"><h3>إدارة الصفوف</h3><p class="muted">افتح الصف ليتمكن الطلاب المسجلون بالرمز من الدخول، وأغلقه لمنعهم.</p>
+      ${cls.map(c=>`<div class="item"><div><strong>${c.grade}</strong><div class="muted">الرمز: <span class="badge">${c.code}</span> • الطلاب: ${students.filter(s=>s.classId===c.id).length}</div></div>
+        <button class="${c.open?"danger":"gold"}" onclick="toggleClass('${c.id}')">${c.open?"إغلاق الصف":"فتح الصف"}</button></div>`).join("")}</div>`;
+  }
+
+  if(S.tPage==="ai"){
+    body=`<div class="card"><h3>مستويات الطلاب</h3>
+      ${students.length?"":'<p class="muted">لا يوجد طلاب بعد.</p>'}
+      ${students.map(st=>{const l=levelOf(st.id);return `<div class="item"><div><strong>${esc(st.name)}</strong> <span class="muted">(${st.grade} • ${st.age} سنة)</span></div>
+        <div style="min-width:200px"><div class="bar"><i style="width:${l.pct}%"></i></div><span class="muted">${l.label} (${l.pct}%)</span></div></div>`}).join("")}</div>${aiBox()}`;
+  }
+
+  return header(nav,"مدرس",u.name)+`<div class="wrap">${morningEditor()}${body}</div>`;
+}
+
+function morningEditor(){
+  return `<div class="card gradbox"><h3>تغيير الجملة الصباحية</h3>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><input id="mInput" placeholder="اكتب الجملة الصباحية التي يراها الطلاب..." style="flex:1;min-width:220px"><button class="gold" onclick="saveMorning()">حفظ الجملة</button></div>
+    <div class="muted" style="margin-top:8px">الجملة الحالية: "${esc(S.morning)}" — تُحفظ تلقائياً وتظهر للتلاميذ عند دخولهم.</div></div>`;
+}
+
+function studentScreen(u){
+  const tabs=[["home","⊞ الرئيسية"],["content","📖 الكتب والتدريبات والامتحانات والتقييمات"],["level","✦ تقييم المستوى والذكاء الاصطناعي"]];
+  const nav=tabs.map(([id,l])=>`<button class="nb ${S.sPage===id?"on":""}" onclick="sNav('${id}')">${l}</button>`).join("");
+  const content=S.contents.filter(c=>c.classId===u.classId);
+  const cls=S.classes.find(c=>c.id===u.classId);
+  const lvl=levelOf(u.id);
+  const mine=S.attempts.filter(a=>a.studentId===u.id);
+  let body="";
+
+  if(S.sPage==="home"){
+    const stats=[["الكتب",content.filter(c=>c.type==="book").length,"var(--gold)","📚"],["التدريبات",content.filter(c=>c.type==="exercise").length,"var(--teal)","📝"],["الامتحانات",content.filter(c=>c.type==="exam").length,"var(--green)","📋"],["التقييمات",content.filter(c=>c.type==="assessment").length,"var(--purple)","🏅"]];
+    body=`<div class="card hero">
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="gold" onclick="sNav('content')">الكتب والحلول</button><button class="teal" onclick="sNav('level')">مستواي والذكاء الاصطناعي</button></div>
+      <div class="right"><span class="badge">⚗ العلوم المتكاملة • ${TEACHER_TITLE}</span>
+        <h2 style="margin:10px 0 6px;font-size:28px;color:#fff">مرحباً بك يا ${esc(u.name)}</h2>
+        <div class="muted">صفك الدراسي: ${u.grade} • السن: ${u.age} سنة • رمز الصف: ${cls?cls.code:""}</div></div></div>
+      <div class="grid3">${stats.map(s=>`<div class="card" style="margin-bottom:0"><div class="stat"><span class="muted">${s[0]}</span><span>${s[3]}</span></div><span style="display:block;font-size:30px;font-weight:800;color:${s[2]};margin-top:10px">${s[1]}</span></div>`).join("")}
+        <div class="card" style="margin-bottom:0"><div class="stat"><span class="muted">متوسط مستواك من الحل</span><span>🎯</span></div><span style="display:block;font-size:22px;font-weight:800;color:var(--goldSoft);margin-top:14px">${lvl.label}</span></div></div>
+      <div class="footer">منصة <b style="color:var(--goldSoft)">الأسطورة</b> لمادة <b style="color:#fff">العلوم المتكاملة</b> • تقديم وإشراف: ${TEACHER_TITLE}</div>`;
+  }
+
+  if(S.sPage==="content"){
+    body=`<div class="card"><h3>الكتب والتدريبات والامتحانات والتقييمات</h3>
+      ${content.length?"":'<p class="muted">لم يرفع المعلم محتوى لصفك بعد.</p>'}
+      ${content.map(c=>`<div class="item"><div><strong>${esc(c.title)}</strong> <span class="badge">${TYPE_LABEL[c.type]}</span>
+        ${c.link?` · <a href="${esc(c.link)}" target="_blank" style="color:var(--teal)">فتح الرابط</a>`:""}
+        ${c.fileName?`<div class="muted">ملف: ${esc(c.fileName)}</div>`:""}</div>
+        ${c.questions.length?`<button class="gold" style="padding:8px 14px" onclick="openSolve('${c.id}')">حل</button>`:""}</div>`).join("")}</div>`;
+    if(S.solving){
+      body+=`<div class="card"><h3>${esc(S.solving.title)}</h3>
+        ${S.solving.questions.map((q,i)=>`<div class="q"><strong>${i+1}. ${esc(q.text)}</strong>
+          ${q.opts.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" ${S.answers[i]===j+1?"checked":""} onchange="pick(${i},${j+1})" style="width:auto;margin-left:8px">${esc(o)}</label>`).join("")}</div>`).join("")}
+        <button class="gold" onclick="submitSolve()">تسليم وتصحيح</button>
+        ${S.solveResult?`<div class="msg ok">${esc(S.solveResult)}</div>`:""}</div>`;
+    }
+  }
+
+  if(S.sPage==="level"){
+    body=`<div class="card"><h3>مستواك الحالي</h3>
+      <div style="font-size:40px;font-weight:800;color:var(--gold);text-align:center">${lvl.pct}%</div>
+      <p style="text-align:center;font-size:18px"><b>${lvl.label}</b></p>
+      <div class="bar"><i style="width:${lvl.pct}%"></i></div>
+      <p class="muted" style="margin-top:14px">عدد التدريبات والامتحانات المحلولة: ${mine.length}</p>
+      ${mine.map(a=>`<div class="item"><span>${esc(a.title)}</span><span class="badge">${a.score}%</span></div>`).join("")}</div>${aiBox()}`;
+  }
+
+  return header(nav,"تلميذ",u.name,`${u.age} سنة • ${u.grade}`)+`<div class="wrap" style="max-width:1100px">${body}</div>`;
+}
+
+/* ===================== العرض ===================== */
+function render(){
+  localStorage.setItem("ostorah_v1",JSON.stringify({users:S.users,classes:S.classes,contents:S.contents,attempts:S.attempts,morning:S.morning,sessionId:S.sessionId}));
+  const u=curUser();
+  const app=document.getElementById("app");
+  if(!u){app.innerHTML=entryScreen();return}
+  app.innerHTML = u.role==="teacher"?teacherScreen(u):studentScreen(u);
+  // الحفاظ على قيم حقول الإدخال عند إعادة الرسم
+  const aiP=document.getElementById("aiPrompt");
+}
+/* ===== تسجيل الدخول بالاسم وكلمة السر + إنشاء حساب جديد ===== */
+let authMode="login";
+function setAuth(m){authMode=m;S.entryMsg=null;render()}
+
+function entryScreen(){
+  const isT=S.entryRole==="teacher";
+  const isLogin=authMode==="login";
+  return `<div class="entry"><div class="card">
+    <div style="width:64px;height:64px;margin:0 auto;border-radius:18px;background:linear-gradient(135deg,#22d3ee,#f5a10b);display:flex;align-items:center;justify-content:center;font-size:30px">⚛</div>
+    <h1 style="margin:16px 0 6px;font-size:28px;color:#fff">منصة الأسطورة</h1>
+    <p style="margin:0;color:var(--goldSoft);font-size:14px;font-weight:600">العلوم المتكاملة — تقديم وإشراف: ${TEACHER_TITLE}</p>
+    <div style="margin-top:18px;background:var(--input);border:1px solid var(--inputBorder);border-radius:14px;padding:14px;color:#93c5fd;font-size:14px">${esc(S.morning)}</div>
+    <div class="seg">
+      <button class="${isT?"on":""}" onclick="setRole('teacher')">📖 حساب مدرس</button>
+      <button class="${!isT?"on":""}" onclick="setRole('student')">🎓 حساب تلميذ</button>
+    </div>
+    <div class="right">
+      <div class="grid2">
+        <div><label>الاسم الكامل</label><input id="fName" placeholder="اكتب اسمك الثلاثي..."></div>
+        <div><label>كلمة السر</label><input id="fPass" type="password" placeholder="كلمة السر"></div>
+      </div>
+      ${!isLogin?`<label>البريد الإلكتروني (إلزامي)</label><input id="fEmail" type="email" placeholder="name@gmail.com">`:""}
+      ${!isLogin && !isT?`<div class="grid2">
+        <div><label>الصف الدراسي</label><select id="fGrade">${GRADES.map(g=>`<option>${g.label}</option>`).join("")}</select></div>
+        <div><label>السن</label><input id="fAge" type="number" min="5" max="60" placeholder="مثال: 12"></div>
+      </div>
+      <label>رمز الصف (أرسله لك المعلم)</label><input id="fCode" placeholder="مثال: OST-PREP3">`:""}
+    </div>
+    <button class="gold" style="width:100%;padding:13px;font-size:16px;margin-top:16px" onclick="enter()">${isLogin?"تسجيل الدخول":"إنشاء حساب جديد"}</button>
+    ${isLogin?`<button class="teal" style="width:100%;padding:12px;margin-top:10px" onclick="setAuth('signup')">تسجيل الدخول بحساب جديد</button>`:`<button class="teal" style="width:100%;padding:12px;margin-top:10px" onclick="setAuth('login')">لدي حساب بالفعل، تسجيل الدخول</button>`}
+    ${S.entryMsg?`<div class="msg ${S.entryMsg.ok?"ok":"err"}">${esc(S.entryMsg.text)}</div>`:""}
+    <p class="muted" style="font-size:12px;margin-top:14px">${isLogin?"ليس لديك حساب؟ اضغط «إنشاء حساب جديد».":"أنشئ حسابك مرة واحدة، ثم سجّل الدخول بالاسم وكلمة السر."}</p>
+  </div></div>`;
+}
+
+function enter(){
+  const name=(document.getElementById("fName").value||"").trim();
+  const pass=document.getElementById("fPass").value||"";
+  const role=S.entryRole;
+  if(!name) return setEntry(false,"اكتب اسمك الكامل");
+  if(!pass) return setEntry(false,"اكتب كلمة السر");
+
+  if(authMode==="login"){
+    const u=S.users.find(x=>x.role===role&&x.name===name);
+    if(!u) return setEntry(false,"لا يوجد حساب بهذا الاسم. اضغط «إنشاء حساب جديد».");
+    if(u.pass!==pass) return setEntry(false,"كلمة السر غير صحيحة");
+    if(role==="student"){
+      const cls=S.classes.find(c=>c.id===u.classId);
+      if(!cls||!cls.open) return setEntry(false,"صفك مغلق حالياً، يفتحه المعلم عند الحاجة");
+      S.sPage="home";
+    } else S.tPage="home";
+    S.sessionId=u.id; S.entryMsg=null; render(); return;
+  }
+
+  /* إنشاء حساب جديد */
+  if(name.split(/\s+/).filter(Boolean).length<3) return setEntry(false,"الاسم يجب أن يكون ثلاثياً على الأقل (الاسم الأول والأب والجد أو اللقب)");
+  const emailVal=((document.getElementById("fEmail")||{}).value||"").trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) return setEntry(false,"البريد الإلكتروني إلزامي، أدخل بريداً صحيحاً");
+  if(S.users.find(x=>x.email===emailVal)) return setEntry(false,"هذا البريد مستخدم في حساب آخر");
+  if(S.users.find(x=>x.role===role&&x.name===name)) return setEntry(false,"هذا الاسم مسجل مسبقاً، سجّل الدخول بدلاً من ذلك");
+  if(role==="teacher"){
+    const emailEl=document.getElementById("fEmail");
+    const t={id:uid(),name,email:emailVal,role:"teacher",pass};
+    S.users.push(t);
+    GRADES.forEach(g=>S.classes.push({id:uid(),grade:g.label,code:g.code,open:false,teacherId:t.id}));
+    S.sessionId=t.id; S.tPage="home"; S.entryMsg=null; render(); return;
+  }
+  const age=document.getElementById("fAge").value;
+  const grade=document.getElementById("fGrade").value;
+  const code=(document.getElementById("fCode").value||"").trim().toUpperCase();
+  if(!age) return setEntry(false,"أدخل السن");
+  const cls=S.classes.find(c=>c.code===code);
+  if(!cls||cls.grade!==grade) return setEntry(false,"رمز الصف لا يطابق الصف المختار، تأكد منه مع معلمك");
+  if(!cls.open) return setEntry(false,"هذا الصف مغلق حالياً، يفتحه المعلم عند الحاجة");
+  const st={id:uid(),name,role:"student",pass,age:Number(age),grade:cls.grade,classId:cls.id,email:emailVal};
+  S.users.push(st);
+  S.sessionId=st.id; S.sPage="home"; S.entryMsg=null; render();
+}
+
+/* ===== إعداد الذكاء الاصطناعي الفعلي =====
+   ضع هنا رابط الوسيط (Cloudflare Worker) بعد نشره، مثل:
+   const AI_PROXY="https://al-ostorah-ai.your-name.workers.dev";
+   إذا تركته فارغاً يعمل المساعد بمفتاح يُدخله المستخدم في الصفحة. */
+const AI_PROXY="";
+
+render();
+</script>
+</body>
+</html>
